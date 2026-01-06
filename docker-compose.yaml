@@ -1,0 +1,31 @@
+services:
+  fastapi:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    container_name: fastapi
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_DB: ${REDIS_DB}
+      REDIS_TLS: ${REDIS_TLS}
+      REDIS_CA_CERT: ${REDIS_CA_CERT}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_SSLMODE: ${POSTGRES_SSLMODE}
+      DATABASE_URL: ${DATABASE_URL}
+      AIR_STATIONS_CSV: /app/dataset/air_stations.csv
+      FCM_SERVICE_ACCOUNT_JSON: /app/secrets/fcm-service-account.json
+      FCM_PROJECT_ID: commute-assistant-f2a53
+    volumes:
+      - ./fastapi:/app
+      - ./dataset:/app/dataset
+      - ./secrets/fcm-service-account.json:/app/secrets/fcm-service-account.json:ro
+    restart: unless-stopped
